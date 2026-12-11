@@ -6,6 +6,7 @@ module WebAppControllerConcern
   included do
     vary_by 'Accept, Accept-Language, Cookie'
 
+    before_action :adjust_format_for_zip_tlds
     before_action :redirect_unauthenticated_to_permalinks!
     before_action :set_referer_header
     before_action :redirect_to_tos_interstitial!
@@ -39,12 +40,20 @@ module WebAppControllerConcern
       end
 
       format.json do
-        redirect_to(permalink_redirector.redirect_uri, allow_other_host: true)
+        redirect_to(permalink_redirector.redirect_uri, allow_other_host: permalink_redirector.object.present?)
       end
     end
   end
 
   protected
+
+  # This endpoint will never serve zip files, but may serve paths ending with `.zip` due to the `.zip` TLD.
+  # When that happens from a browser, Rails will unfortunately determine the requested format to be `:zip`
+  # instead of `:html`, so override this.
+  # We don't just override `format` in all cases, because we want to handle `:json` as well.
+  def adjust_format_for_zip_tlds
+    request.format = :html if request.format == :zip
+  end
 
   def redirect_to_tos_interstitial!
     return unless current_user&.require_tos_interstitial?

@@ -13,11 +13,11 @@ module Mastodon
     end
 
     def patch
-      0
+      8
     end
 
     def default_prerelease
-      'alpha.2'
+      ''
     end
 
     def prerelease

@@ -48,9 +48,9 @@ Starting with Mastodon v4.5.0, Mastodon supports requests signed using HTTP Mess
 | Mastodon version        | Support for `draft-cavage-http-signatures-12` | Support for RFC 9421                                                              |
 | ----------------------- | --------------------------------------------- | --------------------------------------------------------------------------------- |
 | v4.4.0 (EOL 2026-12-17) | `rsa-sha256` inbound and outbound             | No                                                                                |
-| v4.5.0                  | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` inbound                                                         |
-| v4.6.0                  | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` inbound                                                         |
-| v4.7.0 (unreleased)     | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` and `ed25519` inbound, `rsa-v1_5-sha256` outbound as a fallback |
+| v4.5.0 (EOL 2027-02-20) | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` inbound                                                         |
+| v4.6.0 (EOL 2027-02-20) | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` inbound                                                         |
+| v4.7.0                  | `rsa-sha256` inbound and outbound             | `rsa-v1_5-sha256` and `ed25519` inbound, `rsa-v1_5-sha256` outbound as a fallback |
 
 - [HTTP Signatures information and examples](https://docs.joinmastodon.org/spec/security/#http)
 - [HTTP Message Signatures information and examples](https://docs.joinmastodon.org/spec/security/#http-message-signatures)
@@ -67,9 +67,9 @@ Mastodon supports embedded signatures through either [Linked-Data Signatures](ht
 | Mastodon version        | Support for Linked Data Signatures      | Support FEP-8b32: Object Integrity Proofs                |
 | ----------------------- | --------------------------------------- | -------------------------------------------------------- |
 | v4.4.0 (EOL 2026-12-17) | `RsaSignature2017` inbound and outbound | No                                                       |
-| v4.5.0                  | `RsaSignature2017` inbound and outbound | No                                                       |
-| v4.6.0                  | `RsaSignature2017` inbound and outbound | No                                                       |
-| v4.7.0 (unreleased)     | `RsaSignature2017` inbound and outbound | top-level `eddsa-jcs-2022` or `mldsa44-jcs-2024` inbound |
+| v4.5.0 (EOL 2027-02-20) | `RsaSignature2017` inbound and outbound | No                                                       |
+| v4.6.0 (EOL 2027-02-20) | `RsaSignature2017` inbound and outbound | No                                                       |
+| v4.7.0                  | `RsaSignature2017` inbound and outbound | top-level `eddsa-jcs-2022` or `mldsa44-jcs-2024` inbound |
 
 ### Additional documentation
 
