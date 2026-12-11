@@ -6759,9 +6759,13 @@ noscript {
   }
 
   &__mail {
+    @include text-ellipsis;
+
     color: var(--color-text-primary);
-    text-decoration: none;
+    display: block;
     font-weight: bold;
+    max-width: 100%;
+    text-decoration: none;
 
     &:hover,
     &:focus,
