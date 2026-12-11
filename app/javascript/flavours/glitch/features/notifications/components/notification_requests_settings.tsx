@@ -4,11 +4,12 @@ import { FormattedMessage } from 'react-intl';
 
 import { closeModal } from '@/flavours/glitch/actions/modal';
 import { changeSetting } from '@/flavours/glitch/actions/settings';
-import { Button } from '@/flavours/glitch/components/button/redesign';
+import { Button } from '@/flavours/glitch/components/button';
 import {
   ModalShell,
   ModalActions,
   ModalTitle,
+  ModalBody,
 } from '@/flavours/glitch/components/modal_shell/redesign';
 import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
 
@@ -72,7 +73,9 @@ export const NotificationRequestsSettingsModal: React.FC = () => {
           defaultMessage='Notification Settings'
         />
       </ModalTitle>
-      <NotificationRequestsSettings />
+      <ModalBody>
+        <NotificationRequestsSettings />
+      </ModalBody>
       <ModalActions>
         <Button variant='solid' color='accent' onClick={handleCloseModal}>
           <FormattedMessage id='alt_text_modal.done' defaultMessage='Done' />
