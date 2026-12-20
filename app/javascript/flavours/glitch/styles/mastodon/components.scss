@@ -589,7 +589,7 @@ body > [data-popover-placement] {
 
     &__border {
       background: url('@/images/warning-stripes.svg') repeat-y;
-      width: 0;
+      width: 5px;
       flex: 0 0 auto;
     }
 
@@ -2689,8 +2689,7 @@ a.account__display-name {
   color: var(--color-text-bookmark-highlight);
 }
 
-.no-reduce-motion .icon-button.star-icon,
-.no-reduce-motion .icon-button.boost-icon {
+.no-reduce-motion .icon-button.star-icon {
   &.activate {
     & > .icon {
       animation: spring-rotate-in 1s linear;
